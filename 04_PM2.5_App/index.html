@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Real-time PM2.5 Monitor</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🌍 Real-time PM2.5 Monitor</h1>
+        <p class="subtitle">ตรวจสอบคุณภาพอากาศและข้อมูลสภาพอากาศ</p>
+        
+        <!-- Search Section -->
+        <div class="search-container">
+            <input 
+                type="text" 
+                id="cityInput" 
+                placeholder="ค้นหาเมือง... (เช่น Bangkok, Shanghai, Tokyo)"
+                autocomplete="off"
+            >
+            <button id="searchBtn">
+                <span>🔍</span> ค้นหา
+            </button>
+        </div>
+
+        <!-- Loading Indicator -->
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>กำลังโหลดข้อมูล...</p>
+        </div>
+
+        <!-- Error Message -->
+        <div class="error-message" id="errorMessage">
+            <span class="error-icon">⚠️</span>
+            <p id="errorText"></p>
+        </div>
+
+        <!-- Data Display Section -->
+        <div class="data-container" id="dataContainer">
+            <!-- City Name -->
+            <div class="city-header">
+                <h2 id="cityName">Shanghai</h2>
+                <p class="station-info" id="stationInfo"></p>
+            </div>
+
+            <!-- PM2.5 Main Display -->
+            <div class="pm-display" id="pmDisplay">
+                <div class="pm-label">Air Quality Index</div>
+                <div class="pm-value" id="pmValue">--</div>
+                <div class="pm-status" id="pmStatus">กำลังโหลด...</div>
+            </div>
+
+            <!-- Weather Information -->
+            <div class="weather-info">
+                <h3>ข้อมูลสภาพอากาศ</h3>
+                <div class="weather-grid">
+                    <div class="weather-item">
+                        <div class="weather-icon">🌡️</div>
+                        <div class="weather-label">อุณหภูมิ</div>
+                        <div class="weather-value" id="temperature">--</div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-icon">💧</div>
+                        <div class="weather-label">ความชื้น</div>
+                        <div class="weather-value" id="humidity">--</div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-icon">💨</div>
+                        <div class="weather-label">ความเร็วลม</div>
+                        <div class="weather-value" id="windSpeed">--</div>
+                    </div>
+                    <div class="weather-item">
+                        <div class="weather-icon">🧭</div>
+                        <div class="weather-label">PM 2.5</div>
+                        <div class="weather-value" id="pm25Value">--</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Update Time -->
+            <div class="update-time">
+                <span>อัพเดทล่าสุด: <span id="updateTime">--</span></span>
+            </div>
+        </div>
+
+        <!-- Popular Cities -->
+        <div class="popular-cities">
+            <h3>เมืองยอดนิยม</h3>
+            <div class="city-buttons">
+                <button class="city-btn" data-city="bangkok">Bangkok</button>
+                <button class="city-btn" data-city="shanghai">Shanghai</button>
+                <button class="city-btn" data-city="tokyo">Tokyo</button>
+                <button class="city-btn" data-city="beijing">Beijing</button>
+                <button class="city-btn" data-city="singapore">Singapore</button>
+                <button class="city-btn" data-city="chiang mai">Chiang Mai</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

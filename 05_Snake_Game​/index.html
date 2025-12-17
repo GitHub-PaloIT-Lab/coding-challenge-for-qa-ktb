@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Snake Game 🐍</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>🐍 Snake Game</h1>
+        
+        <!-- Game Info -->
+        <div class="game-info">
+            <div class="info-item">
+                <span class="label">คะแนน:</span>
+                <span class="value" id="score">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">คะแนนสูงสุด:</span>
+                <span class="value" id="highScore">0</span>
+            </div>
+            <div class="info-item">
+                <span class="label">ความยาว:</span>
+                <span class="value" id="length">3</span>
+            </div>
+        </div>
+
+        <!-- Game Canvas -->
+        <div class="game-wrapper">
+            <canvas id="gameCanvas" width="400" height="400"></canvas>
+            
+            <!-- Game Status Overlay -->
+            <div class="game-status" id="gameStatus">
+                <div class="status-content">
+                    <h2 id="statusTitle">กด SPACE เพื่อเริ่มเกม</h2>
+                    <p id="statusMessage">ใช้ปุ่มลูกศร ↑ ↓ ← → เพื่อควบคุมงู</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Controls Info -->
+        <div class="controls">
+            <h3>🎮 การควบคุม</h3>
+            <div class="control-grid">
+                <div class="control-item">
+                    <span class="key">↑ ↓ ← →</span>
+                    <span>เคลื่อนที่</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">SPACE</span>
+                    <span>เริ่มเกม</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">P</span>
+                    <span>หยุดชั่วคราว</span>
+                </div>
+                <div class="control-item">
+                    <span class="key">ESC</span>
+                    <span>ออกจากเกม</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Controls -->
+        <div class="mobile-controls" id="mobileControls">
+            <div class="dpad">
+                <button class="dpad-btn up" id="btnUp">↑</button>
+                <button class="dpad-btn left" id="btnLeft">←</button>
+                <button class="dpad-btn center" id="btnPause">P</button>
+                <button class="dpad-btn right" id="btnRight">→</button>
+                <button class="dpad-btn down" id="btnDown">↓</button>
+            </div>
+        </div>
+
+        <!-- Game Rules -->
+        <div class="rules">
+            <h3>📜 กติกา</h3>
+            <ul>
+                <li>🐍 ควบคุมงูด้วยปุ่มลูกศร</li>
+                <li>🍎 กินอาหารเพื่อเพิ่มคะแนน 10 แต้มและความยาว</li>
+                <li>💥 เกมจะจบเมื่องูชนตัวเองหรือชนขอบ</li>
+                <li>⏸️ กด P เพื่อหยุดชั่วคราว</li>
+                <li>🚪 กด ESC เพื่อออกจากเกม</li>
+            </ul>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
